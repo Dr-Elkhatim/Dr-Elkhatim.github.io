@@ -162,7 +162,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     <div class="chips">
      <a href="https://orcid.org/0009-0009-7888-6618"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#a6ce39"/><path d="M8 7.5v9M8 5.6v.1M11 7.5h3a4.5 4.5 0 0 1 0 9h-3z" stroke="#fff" stroke-width="1.8" fill="none"/></svg>ORCID</a>
      <a href="https://scholar.google.com/citations?user=fZtpPV0AAAAJ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 10l11 7 9-5.7V18h2v-8z" fill="currentColor"/><path d="M6 14v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4l-6 3.8z" fill="currentColor"/></svg>Google Scholar</a>
-     <a href="cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M12 11v7 M9 15l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span class="en">Download CV (PDF)</span><span class="ar">تحميل السيرة الذاتية (PDF)</span></a>
+     <a href="cv-en.pdf" data-cv target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z M14 2v6h6 M12 11v7 M9 15l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span class="en">Download CV (PDF)</span><span class="ar">تحميل السيرة الذاتية (PDF)</span></a>
      <a href="tel:+966557851578"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span dir="ltr">+966 55 785 1578</span></a>
      <button type="button" class="copy" data-copy="aaaali@bu.edu.sa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>aaaali@bu.edu.sa</button>
      <button type="button" class="copy" data-copy="abuelysar123@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>abuelysar123@gmail.com</button>
@@ -257,7 +257,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
    <div><small><span class="en">University e-mail</span><span class="ar">البريد الجامعي</span></small><a class="v" href="mailto:aaaali@bu.edu.sa">aaaali@bu.edu.sa</a></div>
    <div><small><span class="en">Personal e-mail</span><span class="ar">البريد الشخصي</span></small><a class="v" href="mailto:abuelysar123@gmail.com">abuelysar123@gmail.com</a></div>
    <div><small><span class="en">Mobile</span><span class="ar">الجوال</span></small><a class="v" href="tel:+966557851578" dir="ltr">+966 55 785 1578</a></div>
-   <div><small><span class="en">Curriculum vitae</span><span class="ar">السيرة الذاتية</span></small><a class="v" href="cv.pdf" target="_blank" rel="noopener"><span class="en">Download CV (PDF)</span><span class="ar">تحميل السيرة الذاتية (PDF)</span></a></div>
+   <div><small><span class="en">Curriculum vitae</span><span class="ar">السيرة الذاتية</span></small><a class="v" href="cv-en.pdf" data-cv target="_blank" rel="noopener"><span class="en">Download CV (PDF)</span><span class="ar">تحميل السيرة الذاتية (PDF)</span></a></div>
    <div><small>ORCID</small><a class="v" href="https://orcid.org/0009-0009-7888-6618">0009-0009-7888-6618</a></div>
    <div><small><span class="en">Address</span><span class="ar">العنوان</span></small><span class="v"><span class="en">IT Department, Faculty of Computing and Information, Al-Baha University, Al Baha, Saudi Arabia</span><span class="ar">قسم تقنية المعلومات، كلية الحاسبات والمعلومات، جامعة الباحة، الباحة، المملكة العربية السعودية</span></span></div>
   </div>
@@ -329,6 +329,7 @@ const pubs=()=>{
 };
 const render=()=>{
  document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-cv]").forEach(a=>a.href=L=="ar"?"cv.pdf":"cv-en.pdf");
  $("b-en").setAttribute("aria-pressed",L=="en");$("b-ar").setAttribute("aria-pressed",L=="ar");
  $("q").placeholder=L=="ar"?"ابحث في العناوين أو أوعية النشر":"Search titles or venues";
  $("tags").innerHTML=TAGS.map(t=>`<li>${esc(t[L])}</li>`).join("");
