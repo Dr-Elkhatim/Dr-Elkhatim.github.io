@@ -63,6 +63,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
 .btn.wa:hover{background:#15803d}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .err{color:var(--red);font-size:15.5px;margin-top:8px;min-height:1em}
+.nav{flex-wrap:wrap}
+.nav .err{flex-basis:100%;margin:0;min-height:0;font-weight:700}
+.nav .err:empty{display:none}
 .alert{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}
 .alert.red{background:var(--red-l);color:var(--red);border:2px solid var(--red)}
 .result-head{border-radius:16px;padding:18px;color:#fff;margin:14px 0}
@@ -322,7 +325,7 @@ const LEVEL_TXT = {
   yellow: { tag: "يحتاج طبيبًا خلال 24 ساعة", title: "راجع الطبيب أو المركز الصحي خلال 24 ساعة", emoji: "🟡" },
   green:  { tag: "رعاية منزلية", title: "يمكن الاعتناء بالحالة في البيت", emoji: "🟢" }
 };
-const STEPS = ["welcome", "patient", "complaint", "danger", "followup", "result"];
+const STEPS = ["welcome", "info", "checks", "result"];
 
 const S = {
   step: "welcome", age: null, sex: null, pregnant: null, name: "", area: "",
@@ -464,21 +467,32 @@ const VIEWS = {
         <p>ثم ترسل الحالة كاملة لطبيب متطوع عبر <b>واتساب</b> بضغطة واحدة، والطبيب هو من يحدد العلاج.</p>
         <p class="disclaimer">هذا النظام لا يغني عن الطبيب، ولا يكتب أدوية. بياناتك لا تُحفظ على الإنترنت، وتُرسل فقط إلى الطبيب الذي تختاره.</p>
       </div></div>
-        <div class="nav"><button class="btn" data-go="patient">ابدأ</button></div>
+        <div class="nav"><button class="btn" data-go="info">ابدأ</button></div>
       </div>`,
     bind: () => bindGo()
   },
 
-  patient: {
+  info: {
     html: () => `
       <div class="card">
-        <h2>من المريض؟</h2>
+        <h2>1️⃣ من المريض؟</h2>
         <label class="f">العمر</label>
         <div class="opts two">${AGES.map(a => `<button class="opt" data-age="${a.id}" aria-pressed="${S.age === a.id}">${a.label}</button>`).join("")}</div>
-        <label class="f">الجنس</label>
-        <div class="opts two">
-          <button class="opt" data-sex="m" aria-pressed="${S.sex === "m"}">ذكر</button>
-          <button class="opt" data-sex="f" aria-pressed="${S.sex === "f"}">أنثى</button>
+        <div class="grid2">
+          <div>
+            <label class="f">الجنس</label>
+            <div class="opts two">
+              <button class="opt" data-sex="m" aria-pressed="${S.sex === "m"}">ذكر</button>
+              <button class="opt" data-sex="f" aria-pressed="${S.sex === "f"}">أنثى</button>
+            </div>
+          </div>
+          <div>
+            <label class="f" for="ar">الحي</label>
+            <select id="ar">
+              <option value="" ${S.area ? "" : "selected"} disabled>اختر الحي</option>
+              ${AREAS.map(a => `<option value="${a}" ${S.area === a ? "selected" : ""}>${a}</option>`).join("")}
+            </select>
+          </div>
         </div>
         <div id="pregBox" ${showPreg() ? "" : "hidden"}>
           <label class="f">هل هي حامل؟</label>
@@ -490,49 +504,27 @@ const VIEWS = {
         </div>
         <label class="f" for="nm">الاسم <span class="small">(اختياري)</span></label>
         <input type="text" id="nm" value="${esc(S.name)}" autocomplete="off">
-        <label class="f" for="ar">الحي</label>
-        <select id="ar">
-          <option value="" ${S.area ? "" : "selected"} disabled>اختر الحي</option>
-          ${AREAS.map(a => `<option value="${a}" ${S.area === a ? "selected" : ""}>${a}</option>`).join("")}
-        </select>
-        <div class="err" id="err"></div>
-        <div class="nav"><button class="btn sec" data-go="welcome">رجوع</button><button class="btn" id="next">التالي</button></div>
-      </div>`,
-    bind: () => {
-      bindGo();
-      $app.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { S.age = b.dataset.age; if (!showPreg()) S.pregnant = null; keep(); render(); });
-      $app.querySelectorAll("[data-sex]").forEach(b => b.onclick = () => { S.sex = b.dataset.sex; if (!showPreg()) S.pregnant = null; keep(); render(); });
-      $app.querySelectorAll("[data-preg]").forEach(b => b.onclick = () => { S.pregnant = b.dataset.preg; keep(); render(); });
-      function keep() { S.name = document.getElementById("nm").value; S.area = document.getElementById("ar").value; }
-      document.getElementById("next").onclick = () => {
-        keep();
-        const e = document.getElementById("err");
-        if (!S.age) return e.textContent = "اختر عمر المريض.";
-        if (!S.sex) return e.textContent = "اختر الجنس.";
-        if (showPreg() && !S.pregnant) return e.textContent = "أجب: هل هي حامل؟";
-        if (!S.area) return e.textContent = "اختر الحي.";
-        go("complaint");
-      };
-    }
-  },
 
-  complaint: {
-    html: () => `
-      <div class="card">
-        <h2>ما الذي يشتكي منه؟</h2>
-        <p class="hint">اكتب أو قل بصوتك ما يشعر به المريض، بلغتك العادية.</p>
-        <textarea id="tx" placeholder="مثلًا: عندو سخانة من أمس وراسو بوجعو وما قادر ياكل">${esc(S.text)}</textarea>
-        <button class="mic" id="mic" type="button" hidden><span class="dot" hidden></span><span id="micT">🎤 اضغط وتكلّم</span></button>
-        <p class="small" id="micNote" hidden></p>
+        <h2 style="margin-top:22px">2️⃣ ما الذي يشتكي منه؟</h2>
         <label class="f">اختر الأعراض الموجودة <span class="small">(يمكن اختيار أكثر من واحد)</span></label>
         <div class="opts two">${CATEGORIES.map(c => `<button class="opt chip" data-cat="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${chk(S.cats.includes(c.id))}<span class="ic">${c.icon}</span>${c.label}</button>`).join("")}</div>
         <label class="f">منذ متى بدأ المرض؟</label>
         <div class="opts two">${DURATIONS.map(d => `<button class="opt" data-dur="${d.id}" aria-pressed="${S.duration === d.id}">${d.label}</button>`).join("")}</div>
-        <div class="err" id="err"></div>
-        <div class="nav"><button class="btn sec" data-go="patient">رجوع</button><button class="btn" id="next">التالي</button></div>
+        <label class="f" for="tx">صف الحالة بكلماتك <span class="small">(اختياري، كتابةً أو بالصوت)</span></label>
+        <textarea id="tx" placeholder="مثلًا: عندو سخانة من أمس وراسو بوجعو وما قادر ياكل">${esc(S.text)}</textarea>
+        <button class="mic" id="mic" type="button" hidden><span class="dot" hidden></span><span id="micT">🎤 اضغط وتكلّم</span></button>
+        <p class="small" id="micNote" hidden></p>
+        <div class="nav"><div class="err" id="err"></div><button class="btn sec" data-go="welcome">رجوع</button><button class="btn" id="next">التالي</button></div>
       </div>`,
     bind: () => {
       bindGo();
+      const press = (sel, val) => $app.querySelectorAll(sel).forEach(x => x.setAttribute("aria-pressed", x.dataset[Object.keys(x.dataset)[0]] === val));
+      const pregUI = () => { if (!showPreg()) S.pregnant = null; document.getElementById("pregBox").hidden = !showPreg(); press("[data-preg]", S.pregnant); };
+      $app.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { S.age = b.dataset.age; press("[data-age]", S.age); pregUI(); });
+      $app.querySelectorAll("[data-sex]").forEach(b => b.onclick = () => { S.sex = b.dataset.sex; press("[data-sex]", S.sex); pregUI(); });
+      $app.querySelectorAll("[data-preg]").forEach(b => b.onclick = () => { S.pregnant = b.dataset.preg; press("[data-preg]", S.pregnant); });
+      document.getElementById("nm").oninput = e => S.name = e.target.value;
+      document.getElementById("ar").onchange = e => S.area = e.target.value;
       const tx = document.getElementById("tx");
       tx.oninput = () => S.text = tx.value;
       $app.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
@@ -541,67 +533,61 @@ const VIEWS = {
         const on = S.cats.includes(id);
         b.setAttribute("aria-pressed", on); b.querySelector(".box").textContent = on ? "✓" : "";
       });
-      $app.querySelectorAll("[data-dur]").forEach(b => b.onclick = () => {
-        S.duration = b.dataset.dur;
-        $app.querySelectorAll("[data-dur]").forEach(x => x.setAttribute("aria-pressed", x === b));
-      });
+      $app.querySelectorAll("[data-dur]").forEach(b => b.onclick = () => { S.duration = b.dataset.dur; press("[data-dur]", S.duration); });
       setupMic(tx);
+      $app.querySelector(".card").addEventListener("click", ev => { if (ev.target.id !== "next") document.getElementById("err").textContent = ""; });
       document.getElementById("next").onclick = () => {
         S.text = tx.value;
         const e = document.getElementById("err");
-        if (!S.cats.length && !S.text.trim()) return e.textContent = "اكتب الشكوى أو اختر عرضًا واحدًا على الأقل.";
+        if (!S.age) return e.textContent = "اختر عمر المريض.";
+        if (!S.sex) return e.textContent = "اختر الجنس.";
+        if (!S.area) return e.textContent = "اختر الحي.";
+        if (showPreg() && !S.pregnant) return e.textContent = "أجب: هل هي حامل؟";
+        if (!S.cats.length && !S.text.trim()) return e.textContent = "اختر عرضًا واحدًا على الأقل، أو صف الحالة بكلماتك.";
         if (!S.duration) return e.textContent = "اختر منذ متى بدأ المرض.";
-        go("danger");
+        go("checks");
       };
     }
   },
 
-  danger: {
+  checks: {
     html: () => {
       const l = dangerList();
       const any = S.danger.some(id => l.some(d => d.id === id));
+      const groups = {};
+      followList().forEach(x => (groups[x.cat.id] = groups[x.cat.id] || { cat: x.cat, qs: [] }).qs.push(x.q));
+      const g = Object.values(groups);
       return `
       <div class="card">
-        <h2>علامات الخطر ⚠️</h2>
-        <p class="hint">هل يوجد عند المريض <b>أيٌّ</b> من هذه العلامات الآن؟ اختر كل ما ينطبق.</p>
+        <h2>3️⃣ علامات الخطر ⚠️</h2>
+        <p class="hint">هل يوجد عند المريض <b>أيٌّ</b> من هذه العلامات الآن؟ اضغط على كل ما ينطبق، وإن لم يوجد شيء فاضغط "عرض النتيجة".</p>
         ${S.age === "infant" ? `<h3>عامة</h3>` : ""}
         <div class="opts">${GENERAL_DANGER.map(dBtn).join("")}</div>
         ${S.age === "infant" ? `<h3>خاصة بالرضيع</h3><div class="opts">${INFANT_DANGER.map(dBtn).join("")}</div>` : ""}
         ${pregSigns() ? `<h3>خاصة بالحمل</h3><div class="opts">${PREGNANCY_DANGER.map(dBtn).join("")}</div>` : ""}
-        <div id="redNow" class="alert red" ${any ? "" : "hidden"}>🚨 توجد علامة خطر: خذ المريض إلى ${esc(CONFIG.facility)} <u>الآن</u>. أكمل الخطوات لإرسال الحالة للطبيب وأنتم في الطريق.</div>
-        <div class="nav"><button class="btn sec" data-go="complaint">رجوع</button><button class="btn" id="next">${any ? "التالي" : "لا يوجد أي منها، التالي"}</button></div>
+        <div id="redNow" class="alert red" ${any ? "" : "hidden"}>🚨 توجد علامة خطر: خذ المريض إلى ${esc(CONFIG.facility)} <u>الآن</u>، وأرسل الحالة للطبيب وأنتم في الطريق.</div>
+        ${g.length ? `<h2 style="margin-top:22px">4️⃣ أسئلة عن الأعراض</h2>
+        <p class="hint">اضغط على ما ينطبق فقط.</p>
+        ${g.map(x => `<h3>${x.cat.icon} ${x.cat.label}</h3><div class="opts">${x.qs.map(q => `<button class="opt ${q.level === "red" ? "danger" : ""}" data-fq="${q.id}" aria-pressed="${S.follow.includes(q.id)}">${chk(S.follow.includes(q.id))}${q.text}</button>`).join("")}</div>`).join("")}` : ""}
+        <div class="nav"><button class="btn sec" data-go="info">رجوع</button><button class="btn" data-go="result">عرض النتيجة</button></div>
       </div>`;
     },
     bind: () => {
       bindGo();
-      $app.querySelectorAll("[data-dg]").forEach(b => b.onclick = () => {
-        const id = b.dataset.dg;
-        S.danger = S.danger.includes(id) ? S.danger.filter(x => x !== id) : S.danger.concat(id);
-        render();
-      });
-      document.getElementById("next").onclick = () => go(followList().length ? "followup" : "result");
-    }
-  },
-
-  followup: {
-    html: () => {
-      const groups = {};
-      followList().forEach(x => (groups[x.cat.id] = groups[x.cat.id] || { cat: x.cat, qs: [] }).qs.push(x.q));
-      return `
-      <div class="card">
-        <h2>أسئلة إضافية</h2>
-        <p class="hint">اختر ما ينطبق على المريض. إذا لم ينطبق شيء فاضغط "التالي".</p>
-        ${Object.values(groups).map(g => `<h3>${g.cat.icon} ${g.cat.label}</h3><div class="opts">${g.qs.map(q => `<button class="opt ${q.level === "red" ? "danger" : ""}" data-fq="${q.id}" aria-pressed="${S.follow.includes(q.id)}">${chk(S.follow.includes(q.id))}${q.text}</button>`).join("")}</div>`).join("")}
-        <div class="nav"><button class="btn sec" data-go="danger">رجوع</button><button class="btn" data-go="result">التالي</button></div>
-      </div>`;
-    },
-    bind: () => {
-      bindGo();
-      $app.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => {
-        const id = b.dataset.fq;
-        S.follow = S.follow.includes(id) ? S.follow.filter(x => x !== id) : S.follow.concat(id);
-        const on = S.follow.includes(id);
+      const toggle = (b, list) => {
+        const on = b.getAttribute("aria-pressed") !== "true";
         b.setAttribute("aria-pressed", on); b.querySelector(".box").textContent = on ? "✓" : "";
+        return on;
+      };
+      $app.querySelectorAll("[data-dg]").forEach(b => b.onclick = () => {
+        const id = b.dataset.dg, on = toggle(b);
+        S.danger = on ? S.danger.concat(id) : S.danger.filter(x => x !== id);
+        const l = dangerList();
+        document.getElementById("redNow").hidden = !S.danger.some(x => l.some(d => d.id === x));
+      });
+      $app.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => {
+        const id = b.dataset.fq, on = toggle(b);
+        S.follow = on ? S.follow.concat(id) : S.follow.filter(x => x !== id);
       });
     }
   },
@@ -649,7 +635,7 @@ const VIEWS = {
       <div class="card">
         <h2>متى تذهب فورًا للمستشفى؟</h2>
         <p class="hint" style="margin:0">إذا ظهرت أي علامة من هذه العلامات: تشنجات، أو نعاس شديد أو فقدان وعي، أو صعوبة في التنفس، أو لا يستطيع الشرب، أو يتقيأ كل شيء، أو نزيف.</p>
-        <div class="nav"><button class="btn sec" data-go="followup-or-danger">رجوع</button><button class="btn sec" id="restart" style="flex:1">حالة جديدة</button></div>
+        <div class="nav"><button class="btn sec" data-go="checks">رجوع</button><button class="btn sec" id="restart" style="flex:1">حالة جديدة</button></div>
       </div>
       </div></div>`;
     },
@@ -664,7 +650,7 @@ const VIEWS = {
         Object.assign(S, { age: null, sex: null, pregnant: null, name: "", area: "", text: "", cats: [], duration: null, danger: [], follow: [], doctor: null });
         go("welcome");
       };
-      $app.querySelector('[data-go="followup-or-danger"]').onclick = () => go(followList().length ? "followup" : "danger");
+      bindGo();
       setupSpeak(res);
     }
   },
@@ -706,7 +692,7 @@ const VIEWS = {
   }
 };
 function dBtn(d) { const on = S.danger.includes(d.id); return `<button class="opt danger" data-dg="${d.id}" aria-pressed="${on}">${chk(on)}${d.text}</button>`; }
-function bindGo() { $app.querySelectorAll("[data-go]").forEach(b => { if (b.dataset.go !== "followup-or-danger") b.onclick = () => go(b.dataset.go); }); }
+function bindGo() { $app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go)); }
 
 /* ---------- الإدخال الصوتي ---------- */
 let rec = null, recOn = false;
