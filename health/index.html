@@ -20,23 +20,26 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg)}
-.wrap{max-width:600px;margin:0 auto;padding:0 14px}
-header{background:var(--brand);color:#fff;padding:14px 0 12px}
-header h1{margin:0;font-size:24px;font-weight:800}
-header p{margin:2px 0 0;font-size:15px;opacity:.92}
-.test-banner{background:#fff7ed;border-bottom:2px solid #fdba74;color:#9a3412;font-size:14.5px;padding:8px 0;text-align:center;font-weight:500}
-.sos{background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:15.5px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 12px}
+header{background:var(--brand);color:#fff;padding:10px 0 8px}
+header h1{margin:0;font-size:22px;font-weight:800;line-height:1.4}
+header p{margin:0;font-size:14px;opacity:.92}
+.test-banner{background:#fff7ed;border-bottom:2px solid #fdba74;color:#9a3412;font-size:13px;padding:4px 8px;text-align:center;font-weight:500;line-height:1.5}
+.sos{background:var(--red);color:#fff;border-radius:10px;padding:6px 12px;margin:10px 0 0;font-size:14px;line-height:1.6}
 .sos b{font-weight:800}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+:root{--pad:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:var(--pad);margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grid2{display:grid;gap:0 14px;align-items:start}
+@media (min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
 h2{font-size:21px;margin:0 0 6px;font-weight:800}
 h3{font-size:18px;margin:16px 0 6px;font-weight:700}
 .hint{color:var(--mut);font-size:15.5px;margin:0 0 12px}
-.progress{display:flex;gap:6px;margin:14px 0 0}
+.progress{display:flex;gap:6px;margin:10px 0 0}
 .progress span{flex:1;height:6px;border-radius:4px;background:var(--line)}
 .progress span.on{background:var(--brand)}
-.opts{display:grid;gap:10px}
-.opts.two{grid-template-columns:1fr 1fr}
-.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;font-size:17.5px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.opts.two{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.opt{display:flex;align-items:center;gap:8px;width:100%;text-align:right;font:inherit;font-size:16.5px;line-height:1.45;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
 .opt:hover{border-color:#94a3b8}
 .opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-l);font-weight:700}
 .opt .ic{font-size:24px;line-height:1}
@@ -52,7 +55,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--brand)}
 .mic.rec{background:var(--red-l);color:var(--red);border-color:var(--red);border-style:solid}
 .mic.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:p 1s infinite}
 @keyframes p{50%{opacity:.25}}
-.nav{display:flex;gap:10px;margin-top:18px}
+.nav{display:flex;gap:10px;position:sticky;bottom:0;z-index:5;margin:14px calc(-1*var(--pad)) calc(-1*var(--pad));padding:12px var(--pad);background:rgba(255,255,255,.96);border-top:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 -4px 10px rgba(0,0,0,.05)}
 .btn{flex:1;font:inherit;font-size:18px;font-weight:800;border:0;border-radius:12px;padding:14px;cursor:pointer;background:var(--brand);color:#fff;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{background:var(--brand-d)}
 .btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);flex:0 0 auto;padding:14px 18px}
@@ -84,9 +87,14 @@ footer a{color:var(--brand);font-weight:700}
 .rules li{margin:5px 0}
 .card.welcome{background:linear-gradient(180deg,var(--brand-l),#fff 70%);border-color:#99f6e4}
 .card.welcome h2{color:var(--brand-d)}
+.opt.chip{padding:8px 10px}
+.opt.chip .box{display:none}
+.opt.chip[aria-pressed="true"]::after{content:"✓";margin-inline-start:auto;color:var(--brand);font-weight:800}
+.welcome-2{border-top:1px dashed #99f6e4;margin-top:12px;padding-top:4px}
+@media (min-width:820px){.welcome-2{border-top:0;margin-top:0;padding-top:0;border-inline-start:1px dashed #99f6e4;padding-inline-start:18px}}
 .sign{margin:12px 0 0;padding-top:10px;border-top:1px dashed #99f6e4;color:var(--brand-d);font-size:16px}
 .recipe{background:var(--grn-l);border-radius:12px;padding:10px 14px;margin-top:8px}
-@media (max-width:420px){.opts.two{grid-template-columns:1fr}}
+@media (max-width:600px){:root{--pad:14px} body{font-size:16.5px;line-height:1.6} h2{font-size:19px} h3{font-size:16.5px;margin:12px 0 4px} label.f{margin:10px 0 4px} .hint{font-size:14.5px;margin-bottom:8px} .btn{padding:12px;font-size:17px} .opt .ic{font-size:20px} textarea{min-height:80px} .result-head{padding:14px} .result-head .t{font-size:20px}}
 </style>
 </head>
 <body>
@@ -97,7 +105,7 @@ footer a{color:var(--brand);font-weight:700}
 </div></header>
 
 <main class="wrap">
-  <div class="sos">🚨 <b>حالة طارئة؟</b> إذا كان المريض فاقد الوعي، أو عنده تشنجات، أو لا يستطيع التنفس، أو ينزف بشدة، فاذهب إلى أقرب مستشفى <b>فورًا</b> ولا تنتظر.</div>
+  <div class="sos">🚨 <b>طوارئ؟</b> فقدان وعي، أو تشنجات، أو صعوبة تنفس، أو نزيف شديد: اذهب إلى المستشفى <b>فورًا</b>.</div>
   <div id="progress" class="progress" aria-hidden="true"></div>
   <div id="app"></div>
 </main>
@@ -433,7 +441,7 @@ function render() {
 const VIEWS = {
   welcome: {
     html: () => `
-      <div class="card welcome">
+      <div class="card welcome"><div class="grid2"><div>
         <h2>أهلًا وسهلًا بأهلنا في أبوعشر 🌿</h2>
         <p>نسأل الله لكم ولمرضاكم الشفاء والعافية.</p>
         <p><b>دليلك الصحي</b> مبادرة خيرية <b>مجانية</b> لأهل أبوعشر وأحيائها، يقف خلفها أطباء سودانيون متطوعون. هدفها أن يصل كل مريض إلى الطبيب بسرعة، حتى لو كان المستشفى بعيدًا أو الطبيب غير موجود في المنطقة.</p>
@@ -445,8 +453,7 @@ const VIEWS = {
         </ul>
         <p class="small">يستغرق ذلك دقيقتين تقريبًا، ولا يحتاج إلى تسجيل أو حساب.</p>
         <p class="sign">بإشراف <b>د. الخاتم أبواليسر</b></p>
-      </div>
-      <div class="card">
+      </div><div class="welcome-2">
         <h2>ماذا ستعرف في النهاية؟</h2>
         <p>أجب عن الأسئلة، وسيقول لك النظام:</p>
         <ul class="clean">
@@ -455,8 +462,9 @@ const VIEWS = {
           <li>🟢 أم يمكن الاعتناء به <b>في البيت</b>؟</li>
         </ul>
         <p>ثم ترسل الحالة كاملة لطبيب متطوع عبر <b>واتساب</b> بضغطة واحدة، والطبيب هو من يحدد العلاج.</p>
-        <div class="nav"><button class="btn" data-go="patient">ابدأ</button></div>
         <p class="disclaimer">هذا النظام لا يغني عن الطبيب، ولا يكتب أدوية. بياناتك لا تُحفظ على الإنترنت، وتُرسل فقط إلى الطبيب الذي تختاره.</p>
+      </div></div>
+        <div class="nav"><button class="btn" data-go="patient">ابدأ</button></div>
       </div>`,
     bind: () => bindGo()
   },
@@ -466,7 +474,7 @@ const VIEWS = {
       <div class="card">
         <h2>من المريض؟</h2>
         <label class="f">العمر</label>
-        <div class="opts">${AGES.map(a => `<button class="opt" data-age="${a.id}" aria-pressed="${S.age === a.id}">${a.label}</button>`).join("")}</div>
+        <div class="opts two">${AGES.map(a => `<button class="opt" data-age="${a.id}" aria-pressed="${S.age === a.id}">${a.label}</button>`).join("")}</div>
         <label class="f">الجنس</label>
         <div class="opts two">
           <button class="opt" data-sex="m" aria-pressed="${S.sex === "m"}">ذكر</button>
@@ -517,7 +525,7 @@ const VIEWS = {
         <button class="mic" id="mic" type="button" hidden><span class="dot" hidden></span><span id="micT">🎤 اضغط وتكلّم</span></button>
         <p class="small" id="micNote" hidden></p>
         <label class="f">اختر الأعراض الموجودة <span class="small">(يمكن اختيار أكثر من واحد)</span></label>
-        <div class="opts">${CATEGORIES.map(c => `<button class="opt" data-cat="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${chk(S.cats.includes(c.id))}<span class="ic">${c.icon}</span>${c.label}</button>`).join("")}</div>
+        <div class="opts two">${CATEGORIES.map(c => `<button class="opt chip" data-cat="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${chk(S.cats.includes(c.id))}<span class="ic">${c.icon}</span>${c.label}</button>`).join("")}</div>
         <label class="f">منذ متى بدأ المرض؟</label>
         <div class="opts two">${DURATIONS.map(d => `<button class="opt" data-dur="${d.id}" aria-pressed="${S.duration === d.id}">${d.label}</button>`).join("")}</div>
         <div class="err" id="err"></div>
@@ -618,11 +626,12 @@ const VIEWS = {
         <p>${intro}</p>
         ${CONFIG.facilityNote ? `<p class="small" style="color:#fff;opacity:.9">${esc(CONFIG.facilityNote)}</p>` : ""}
       </div>
+      <div class="grid2"><div>
       <div class="card">
         <h2>📲 أرسل الحالة للطبيب</h2>
         <label class="f" for="doc">الطبيب المتطوع</label>
         <select id="doc">${CONFIG.doctors.map((d, i) => `<option value="${i}" ${i === S.doctor ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>
-        <div class="nav"><a class="btn wa" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a></div>
+        <div style="display:flex;margin-top:12px"><a class="btn wa" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a></div>
         <p class="small">سيفتح واتساب ومعه ملخص الحالة جاهزًا، فاضغط "إرسال". الطبيب هو من يحدد التشخيص والعلاج.</p>
       </div>
       <div class="card">
@@ -630,6 +639,7 @@ const VIEWS = {
         <ul class="clean">${res.reasons.length ? res.reasons.map(r => `<li>${esc(r.r)} <span class="tag ${r.lv}">${LEVEL_TXT[r.lv].tag}</span></li>`).join("") : "<li>لا توجد علامات خطر أو أعراض تحتاج طبيبًا عاجلًا.</li>"}</ul>
         <button class="mic" id="speak" type="button" hidden>🔊 استمع للنتيجة</button>
       </div>
+      </div><div>
       ${advice.length || recipe ? `
       <div class="card">
         <h2>${res.level === "red" ? "إلى أن تصل للمستشفى" : "ما يمكنك فعله الآن"}</h2>
@@ -640,7 +650,8 @@ const VIEWS = {
         <h2>متى تذهب فورًا للمستشفى؟</h2>
         <p class="hint" style="margin:0">إذا ظهرت أي علامة من هذه العلامات: تشنجات، أو نعاس شديد أو فقدان وعي، أو صعوبة في التنفس، أو لا يستطيع الشرب، أو يتقيأ كل شيء، أو نزيف.</p>
         <div class="nav"><button class="btn sec" data-go="followup-or-danger">رجوع</button><button class="btn sec" id="restart" style="flex:1">حالة جديدة</button></div>
-      </div>`;
+      </div>
+      </div></div>`;
     },
     bind: () => {
       const res = assess();
