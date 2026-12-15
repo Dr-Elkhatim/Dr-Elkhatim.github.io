@@ -112,7 +112,7 @@ const CONFIG = {
   // أرقام الأطباء المتطوعين (بالصيغة الدولية؛ يُحذف 00 تلقائيًا)
   doctors: [
     { name: "الطبيب المتطوع (1)", phone: "00966557851578" },
-    { name: "الطبيب المتطوع (2)", phone: "0024900245801" },
+    { name: "الطبيب المتطوع (2)", phone: "00249900245801" },
     { name: "الطبيب المتطوع (3)", phone: "00249966841350" }
   ],
   // أقرب مستشفى أو مركز صحي — يحدده الطبيب المراجع قبل الإطلاق
@@ -133,6 +133,8 @@ const AGES = [
   { id: "adult",  label: "من 15 إلى 59 سنة" },
   { id: "elder",  label: "60 سنة فأكثر" }
 ];
+const AREAS = ["الحي الأول", "الحي الثاني", "الحي الثالث", "الحي الرابع", "الحي الخامس",
+  "الحي السادس", "الحي السابع", "الحي الثامن", "الحي التاسع", "الحي العاشر", "أخرى (دون تحديد)"];
 const DURATIONS = [
   { id: "d0",  label: "بدأ اليوم" },
   { id: "d3",  label: "من يوم إلى 3 أيام" },
@@ -388,7 +390,7 @@ function buildMessage(res) {
   lines.push(`العمر: ${age ? age.label : "-"}`);
   lines.push(`الجنس: ${S.sex === "f" ? "أنثى" : "ذكر"}`);
   if (showPreg()) lines.push(`حامل: ${{ yes: "نعم", no: "لا", unsure: "غير متأكدة" }[S.pregnant] || "-"}`);
-  if (S.area) lines.push(`المنطقة: ${S.area}`);
+  if (S.area) lines.push(`الحي: ${S.area}`);
   lines.push("");
   if (S.text.trim()) lines.push(`الشكوى بكلمات المريض: ${S.text.trim()}`);
   if (S.cats.length) lines.push(`الأعراض: ${S.cats.map(id => catById(id).label).join("، ")}`);
@@ -463,8 +465,11 @@ const VIEWS = {
         </div>
         <label class="f" for="nm">الاسم <span class="small">(اختياري)</span></label>
         <input type="text" id="nm" value="${esc(S.name)}" autocomplete="off">
-        <label class="f" for="ar">الحي أو القرية <span class="small">(اختياري)</span></label>
-        <input type="text" id="ar" value="${esc(S.area)}" autocomplete="off">
+        <label class="f" for="ar">الحي</label>
+        <select id="ar">
+          <option value="" ${S.area ? "" : "selected"} disabled>اختر الحي</option>
+          ${AREAS.map(a => `<option value="${a}" ${S.area === a ? "selected" : ""}>${a}</option>`).join("")}
+        </select>
         <div class="err" id="err"></div>
         <div class="nav"><button class="btn sec" data-go="welcome">رجوع</button><button class="btn" id="next">التالي</button></div>
       </div>`,
@@ -480,6 +485,7 @@ const VIEWS = {
         if (!S.age) return e.textContent = "اختر عمر المريض.";
         if (!S.sex) return e.textContent = "اختر الجنس.";
         if (showPreg() && !S.pregnant) return e.textContent = "أجب: هل هي حامل؟";
+        if (!S.area) return e.textContent = "اختر الحي.";
         go("complaint");
       };
     }
