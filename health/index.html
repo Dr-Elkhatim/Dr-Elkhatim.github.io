@@ -82,6 +82,8 @@ footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 0 30px}
 footer a{color:var(--brand);font-weight:700}
 .rules h3{border-bottom:1px solid var(--line);padding-bottom:4px}
 .rules li{margin:5px 0}
+.card.welcome{background:linear-gradient(180deg,var(--brand-l),#fff 70%);border-color:#99f6e4}
+.card.welcome h2{color:var(--brand-d)}
 .recipe{background:var(--grn-l);border-radius:12px;padding:10px 14px;margin-top:8px}
 @media (max-width:420px){.opts.two{grid-template-columns:1fr}}
 </style>
@@ -429,16 +431,27 @@ function render() {
 const VIEWS = {
   welcome: {
     html: () => `
+      <div class="card welcome">
+        <h2>أهلًا وسهلًا بأهلنا في أبوعشر 🌿</h2>
+        <p>نسأل الله لكم ولمرضاكم الشفاء والعافية.</p>
+        <p><b>دليلك الصحي</b> مبادرة خيرية <b>مجانية</b> لأهل أبوعشر وأحيائها، يقف خلفها أطباء سودانيون متطوعون. هدفها أن يصل كل مريض إلى الطبيب بسرعة، حتى لو كان المستشفى بعيدًا أو الطبيب غير موجود في المنطقة.</p>
+        <h3>كيف يساعدك؟</h3>
+        <ul class="clean">
+          <li>🗣️ تصف حالة المريض <b>كتابةً أو بصوتك</b>، بلهجتك العادية.</li>
+          <li>⚠️ يسألك النظام أسئلة قصيرة ليكشف <b>علامات الخطر</b> التي لا تحتمل التأخير.</li>
+          <li>📲 تصل الحالة كاملة ومرتبة إلى <b>طبيب متطوع</b> عبر واتساب، وهو الذي يحدد التشخيص والعلاج.</li>
+        </ul>
+        <p class="small">يستغرق ذلك دقيقتين تقريبًا، ولا يحتاج إلى تسجيل أو حساب.</p>
+      </div>
       <div class="card">
-        <h2>مرحبًا بك 👋</h2>
-        <p>أجب عن أسئلة قصيرة عن حالة المريض، وسيقول لك النظام:</p>
+        <h2>ماذا ستعرف في النهاية؟</h2>
+        <p>أجب عن الأسئلة، وسيقول لك النظام:</p>
         <ul class="clean">
           <li>🔴 هل يجب الذهاب إلى المستشفى <b>الآن</b>؟</li>
           <li>🟡 أم يحتاج طبيبًا <b>خلال يوم</b>؟</li>
           <li>🟢 أم يمكن الاعتناء به <b>في البيت</b>؟</li>
         </ul>
         <p>ثم ترسل الحالة كاملة لطبيب متطوع عبر <b>واتساب</b> بضغطة واحدة، والطبيب هو من يحدد العلاج.</p>
-        <p class="small">يمكنك كتابة الأعراض أو قولها بصوتك 🎤</p>
         <div class="nav"><button class="btn" data-go="patient">ابدأ</button></div>
         <p class="disclaimer">هذا النظام لا يغني عن الطبيب، ولا يكتب أدوية. بياناتك لا تُحفظ على الإنترنت، وتُرسل فقط إلى الطبيب الذي تختاره.</p>
       </div>`,
