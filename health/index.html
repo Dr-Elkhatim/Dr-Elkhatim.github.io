@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليلك الصحي – أبوعشر</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="مساعد فرز صحي لأهل أبوعشر: يحدد مدى خطورة الحالة ويرسلها لطبيب متطوع عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0f766e; --brand-d:#115e59; --brand-l:#ccfbf1;
+  --red:#b91c1c; --red-l:#fee2e2;
+  --yel:#a16207; --yel-l:#fef3c7;
+  --grn:#15803d; --grn-l:#dcfce7;
+  --ink:#1f2937; --mut:#6b7280; --line:#e5e7eb; --bg:#f6f7f5; --card:#fff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg)}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px}
+header{background:var(--brand);color:#fff;padding:14px 0 12px}
+header h1{margin:0;font-size:24px;font-weight:800}
+header p{margin:2px 0 0;font-size:15px;opacity:.92}
+.test-banner{background:#fff7ed;border-bottom:2px solid #fdba74;color:#9a3412;font-size:14.5px;padding:8px 0;text-align:center;font-weight:500}
+.sos{background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;margin:14px 0 0;font-size:15.5px}
+.sos b{font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{font-size:21px;margin:0 0 6px;font-weight:800}
+h3{font-size:18px;margin:16px 0 6px;font-weight:700}
+.hint{color:var(--mut);font-size:15.5px;margin:0 0 12px}
+.progress{display:flex;gap:6px;margin:14px 0 0}
+.progress span{flex:1;height:6px;border-radius:4px;background:var(--line)}
+.progress span.on{background:var(--brand)}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;font:inherit;font-size:17.5px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:#94a3b8}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-l);font-weight:700}
+.opt .ic{font-size:24px;line-height:1}
+.opt .box{width:24px;height:24px;flex:none;border:2px solid #9ca3af;border-radius:6px;display:grid;place-items:center;font-size:16px;color:#fff}
+.opt[aria-pressed="true"] .box{background:var(--brand);border-color:var(--brand)}
+.opt.danger[aria-pressed="true"]{border-color:var(--red);background:var(--red-l)}
+.opt.danger[aria-pressed="true"] .box{background:var(--red);border-color:var(--red)}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--brand)}
+.mic{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;font:inherit;font-size:17px;font-weight:700;background:#fff;color:var(--brand);border:2px dashed var(--brand);border-radius:12px;padding:12px;cursor:pointer}
+.mic.rec{background:var(--red-l);color:var(--red);border-color:var(--red);border-style:solid}
+.mic.rec .dot{width:12px;height:12px;border-radius:50%;background:var(--red);animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;font:inherit;font-size:18px;font-weight:800;border:0;border-radius:12px;padding:14px;cursor:pointer;background:var(--brand);color:#fff;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:var(--brand-d)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);flex:0 0 auto;padding:14px 18px}
+.btn.wa{background:#16a34a}
+.btn.wa:hover{background:#15803d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-size:15.5px;margin-top:8px;min-height:1em}
+.alert{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700}
+.alert.red{background:var(--red-l);color:var(--red);border:2px solid var(--red)}
+.result-head{border-radius:16px;padding:18px;color:#fff;margin:14px 0}
+.result-head.red{background:var(--red)}
+.result-head.yellow{background:var(--yel)}
+.result-head.green{background:var(--grn)}
+.result-head .lv{font-size:15px;opacity:.9}
+.result-head .t{font-size:23px;font-weight:800;margin:2px 0 6px}
+.result-head p{margin:0;font-size:17px}
+ul.clean{margin:6px 0 0;padding-inline-start:22px}
+ul.clean li{margin:4px 0}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;border-radius:999px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.tag.red{background:var(--red-l);color:var(--red)}
+.tag.yellow{background:var(--yel-l);color:var(--yel)}
+.tag.green{background:var(--grn-l);color:var(--grn)}
+select{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px;background:#fff}
+.small{font-size:14.5px;color:var(--mut)}
+.disclaimer{font-size:14.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+footer{text-align:center;font-size:14px;color:var(--mut);padding:10px 0 30px}
+footer a{color:var(--brand);font-weight:700}
+.rules h3{border-bottom:1px solid var(--line);padding-bottom:4px}
+.rules li{margin:5px 0}
+.recipe{background:var(--grn-l);border-radius:12px;padding:10px 14px;margin-top:8px}
+@media (max-width:420px){.opts.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="testBanner" class="test-banner" hidden></div>
+<header><div class="wrap">
+  <h1>🩺 دليلك الصحي – أبوعشر</h1>
+  <p>اعرف مدى خطورة الحالة، وأرسلها لطبيب متطوع عبر واتساب</p>
+</div></header>
+
+<main class="wrap">
+  <div class="sos">🚨 <b>حالة طارئة؟</b> إذا كان المريض فاقد الوعي، أو عنده تشنجات، أو لا يستطيع التنفس، أو ينزف بشدة، فاذهب إلى أقرب مستشفى <b>فورًا</b> ولا تنتظر.</div>
+  <div id="progress" class="progress" aria-hidden="true"></div>
+  <div id="app"></div>
+</main>
+
+<footer>
+  هذا النظام لا يشخّص الأمراض ولا يصف الأدوية؛ التشخيص والعلاج يحددهما الطبيب.<br>
+  <a href="#" id="rulesLink">للأطباء: قواعد الفرز للمراجعة</a>
+</footer>
+
+<script>
+/* =========================================================
+   الإعدادات — عدّل هنا فقط
+   ========================================================= */
+const CONFIG = {
+  // أرقام الأطباء المتطوعين (بالصيغة الدولية؛ يُحذف 00 تلقائيًا)
+  doctors: [
+    { name: "الطبيب المتطوع (1)", phone: "00966557851578" },
+    { name: "الطبيب المتطوع (2)", phone: "0024900245801" },
+    { name: "الطبيب المتطوع (3)", phone: "00249966841350" }
+  ],
+  // أقرب مستشفى أو مركز صحي — يحدده الطبيب المراجع قبل الإطلاق
+  facility: "أقرب مستشفى أو مركز صحي",
+  facilityNote: "",
+  // اجعلها true فقط بعد أن يراجع طبيب قواعد الفرز ويوافق عليها
+  medicallyReviewed: false
+};
+
+/* =========================================================
+   قواعد الفرز (تظهر للأطباء في صفحة "قواعد الفرز")
+   level: red = عاجل جدًا، yellow = طبيب خلال 24 ساعة، green = رعاية منزلية
+   ========================================================= */
+const AGES = [
+  { id: "infant", label: "رضيع أقل من شهرين" },
+  { id: "child",  label: "طفل من شهرين إلى 5 سنوات" },
+  { id: "kid",    label: "من 5 إلى 14 سنة" },
+  { id: "adult",  label: "من 15 إلى 59 سنة" },
+  { id: "elder",  label: "60 سنة فأكثر" }
+];
+const DURATIONS = [
+  { id: "d0",  label: "بدأ اليوم" },
+  { id: "d3",  label: "من يوم إلى 3 أيام" },
+  { id: "d7",  label: "من 4 إلى 7 أيام" },
+  { id: "w2",  label: "أكثر من أسبوع" },
+  { id: "w2p", label: "أكثر من أسبوعين" }
+];
+
+const GENERAL_DANGER = [
+  { id: "g1", text: "فاقد الوعي، أو نعسان جدًا ويصعب إيقاظه" },
+  { id: "g2", text: "تشنجات (الآن أو حدثت خلال هذا المرض)" },
+  { id: "g3", text: "صعوبة شديدة في التنفس أو ازرقاق الشفاه" },
+  { id: "g4", text: "لا يستطيع الشرب أو الرضاعة إطلاقًا" },
+  { id: "g5", text: "يتقيأ كل شيء يأكله أو يشربه" },
+  { id: "g6", text: "نزيف شديد لا يتوقف" },
+  { id: "g7", text: "ارتباك أو كلام غير مفهوم أو ضعف مفاجئ في جهة من الجسم" },
+  { id: "g8", text: "لم يتبول طوال اليوم، أو ضعيف جدًا ولا يستطيع الوقوف" }
+];
+const INFANT_DANGER = [
+  { id: "n1", text: "لا يرضع جيدًا أو توقف عن الرضاعة" },
+  { id: "n2", text: "جسمه بارد جدًا عند اللمس" },
+  { id: "n3", text: "اصفرار الجلد في أول يوم، أو وصل الاصفرار لليدين والقدمين" },
+  { id: "n4", text: "احمرار أو صديد حول السُّرة" },
+  { id: "n5", text: "حركته قليلة جدًا ولا يتحرك إلا عند لمسه" }
+];
+const PREGNANCY_DANGER = [
+  { id: "p1", text: "نزيف من المهبل" },
+  { id: "p2", text: "صداع شديد أو زغللة في النظر" },
+  { id: "p3", text: "تشنجات أو إغماء" },
+  { id: "p4", text: "حمى" },
+  { id: "p5", text: "قلّت حركة الجنين أو توقفت" },
+  { id: "p6", text: "نزول ماء من المهبل" },
+  { id: "p7", text: "ألم شديد في البطن" },
+  { id: "p8", text: "تورم مفاجئ في الوجه واليدين" }
+];
+
+const CATEGORIES = [
+  { id: "fever", icon: "🌡️", label: "حمى / سخانة",
+    base: "yellow", baseReason: "الحمى في منطقتنا تحتاج فحص ملاريا سريع خلال 24 ساعة",
+    questions: [
+      { id: "f1", text: "تيبس أو ألم شديد في الرقبة عند ثنيها", level: "red", reason: "تيبس الرقبة مع الحمى (قد يكون التهاب سحايا)" },
+      { id: "f2", text: "بقع على الجلد لا تختفي عند الضغط عليها، أو نزيف من الأنف أو اللثة", level: "red", reason: "طفح نزفي أو نزيف مع الحمى" },
+      { id: "f3", text: "اصفرار العينين", level: "red", reason: "اصفرار مع الحمى" },
+      { id: "f4", text: "قشعريرة ورجفة ثم عرق", level: "yellow", reason: "نمط حمى يشبه الملاريا" }
+    ],
+    advice: [
+      "اشرب سوائل كثيرة، ونَم تحت الناموسية.",
+      "كمادات بماء فاتر (ليس باردًا) على الجبهة والجسم.",
+      "خافض حرارة (باراسيتامول) حسب التعليمات المكتوبة على العبوة أو كما يحدد الطبيب.",
+      "لا تعطِ الأطفال الأسبرين.",
+      "لا تأخذ علاج الملاريا قبل الفحص؛ افحص أولًا."
+    ] },
+  { id: "cough", icon: "😮‍💨", label: "كحة أو ضيق تنفس",
+    base: "green",
+    questions: [
+      { id: "c1", text: "تنفس سريع، أو انسحاب أسفل الصدر للداخل مع النفَس، أو صوت صفير", level: "red", reason: "علامات التهاب رئوي أو ضيق تنفس" },
+      { id: "c2", text: "دم مع الكحة أو البلغم", level: "yellow", reason: "دم مع الكحة يحتاج فحصًا" },
+      { id: "c3", text: "نقص في الوزن أو عرق في الليل", level: "yellow", reason: "أعراض تحتاج فحص السل" },
+      { id: "c4", text: "ألم في الصدر مع الكحة", level: "yellow", reason: "ألم صدر مع الكحة" }
+    ],
+    advice: [
+      "اشرب سوائل دافئة كثيرة.",
+      "العسل يخفف الكحة للأطفال فوق سنة (لا يُعطى للرضيع أقل من سنة).",
+      "هوِّ الغرفة وابتعد عن الدخان.",
+      "راجع الطبيب إذا زادت سرعة التنفس أو استمرت الكحة أكثر من أسبوعين."
+    ] },
+  { id: "diarrhea", icon: "🚽", label: "إسهال أو قيء",
+    base: "green",
+    questions: [
+      { id: "d1", text: "إسهال مائي غزير جدًا يشبه ماء الأرز", level: "red", reason: "اشتباه كوليرا، وخطر جفاف سريع" },
+      { id: "d2", text: "دم في البراز", level: "yellow", reason: "إسهال دموي (دوسنتاريا) يحتاج علاجًا" },
+      { id: "d3", text: "عيون غائرة، أو عطش شديد، أو جلد البطن يرجع ببطء عند قرصه", level: "yellow", reason: "علامات جفاف" }
+    ],
+    advice: [
+      "محلول الإرواء (ORS) بعد كل مرة إسهال، رشفات صغيرة متكررة.",
+      "استمر في الرضاعة الطبيعية والأكل الخفيف.",
+      "اغسل اليدين بالصابون، واغلِ ماء الشرب.",
+      "الزنك للأطفال حسب ما يحدده العامل الصحي أو الصيدلي."
+    ],
+    recipe: true },
+  { id: "abdomen", icon: "🤕", label: "ألم في البطن",
+    base: "green",
+    questions: [
+      { id: "a1", text: "ألم شديد ومستمر، أو البطن قاسية ومؤلمة عند لمسها", level: "red", reason: "ألم بطن شديد" },
+      { id: "a2", text: "ألم في أسفل البطن من الجهة اليمنى مع حمى أو قيء", level: "red", reason: "اشتباه التهاب الزائدة" },
+      { id: "a3", text: "تأخر الدورة الشهرية، أو نزيف من المهبل", level: "red", reason: "ألم بطن مع تأخر الدورة أو نزيف", female: true },
+      { id: "a4", text: "اصفرار العينين أو بول داكن جدًا", level: "yellow", reason: "اصفرار مع ألم البطن" }
+    ],
+    advice: [
+      "رشفات صغيرة من الماء، وأكل خفيف.",
+      "لا تأخذ مسهلات.",
+      "راجع الطبيب إذا اشتد الألم أو لم يتحسن خلال يوم."
+    ] },
+  { id: "headache", icon: "🧠", label: "صداع",
+    base: "green",
+    questions: [
+      { id: "h1", text: "صداع مفاجئ وشديد جدًا (أشد صداع في حياته)", level: "red", reason: "صداع مفاجئ شديد" },
+      { id: "h2", text: "ضعف أو تنميل في جهة واحدة، أو ميلان الفم، أو صعوبة في الكلام", level: "red", reason: "علامات جلطة دماغية؛ الوقت مهم جدًا" },
+      { id: "h3", text: "تيبس الرقبة", level: "red", reason: "صداع مع تيبس الرقبة" },
+      { id: "h4", text: "الصداع بعد ضربة أو إصابة في الرأس", level: "red", reason: "صداع بعد إصابة في الرأس" },
+      { id: "h5", text: "زغللة في النظر مع الصداع", level: "yellow", reason: "صداع مع زغللة" }
+    ],
+    advice: [
+      "راحة في مكان هادئ، وشرب الماء.",
+      "مسكن (باراسيتامول) حسب التعليمات المكتوبة على العبوة.",
+      "إذا صاحب الصداعَ حمى، فافحص الملاريا."
+    ] },
+  { id: "urine", icon: "💧", label: "مشكلة في البول",
+    base: "yellow", baseReason: "أعراض البول تحتاج فحصًا وتقييمًا من الطبيب",
+    questions: [
+      { id: "u1", text: "دم في البول", level: "yellow", reason: "دم في البول (يُفحص للبلهارسيا)" },
+      { id: "u2", text: "لا يستطيع التبول إطلاقًا", level: "red", reason: "احتباس البول" },
+      { id: "u3", text: "حمى مع ألم في الظهر أو الجنب", level: "yellow", reason: "اشتباه التهاب في الكلى" }
+    ],
+    advice: [
+      "اشرب ماءً كثيرًا.",
+      "تجنب السباحة والاستحمام في الترع والقنوات (البلهارسيا)."
+    ] },
+  { id: "skin", icon: "🩹", label: "جلد: طفح أو حكة أو التهاب",
+    base: "green",
+    questions: [
+      { id: "s1", text: "تورم في الوجه أو الشفاه مع صعوبة في التنفس", level: "red", reason: "حساسية شديدة" },
+      { id: "s2", text: "احمرار وتورم وسخونة تنتشر بسرعة", level: "yellow", reason: "التهاب جلدي منتشر" },
+      { id: "s3", text: "طفح مع حمى", level: "yellow", reason: "طفح مع حمى" },
+      { id: "s4", text: "قرحة أو جرح لا يلتئم", level: "yellow", reason: "جرح لا يلتئم" }
+    ],
+    advice: [
+      "حافظ على نظافة الجلد وجفافه.",
+      "لا تحك المكان، وقصّ الأظافر."
+    ] },
+  { id: "injury", icon: "🦂", label: "إصابة أو جرح أو لدغة أو حرق",
+    base: "green",
+    questions: [
+      { id: "i1", text: "لدغة ثعبان", level: "red", reason: "لدغة ثعبان" },
+      { id: "i2", text: "لدغة عقرب", level: "yellow", childLevel: "red", reason: "لدغة عقرب (أخطر على الأطفال)" },
+      { id: "i3", text: "عضة كلب أو قطة أو حيوان آخر", level: "yellow", reason: "عضة حيوان: يحتاج تطعيم داء الكلب في نفس اليوم" },
+      { id: "i4", text: "جرح عميق، أو نزيف لا يتوقف بالضغط", level: "red", reason: "جرح عميق أو نزيف" },
+      { id: "i5", text: "حرق كبير، أو في الوجه أو اليدين أو الأعضاء التناسلية", level: "red", reason: "حرق خطير" },
+      { id: "i6", text: "ضربة في الرأس مع إغماء أو قيء أو نعاس", level: "red", reason: "إصابة رأس خطيرة" },
+      { id: "i7", text: "اشتباه كسر (تشوّه، أو لا يستطيع تحريك العضو)", level: "yellow", reason: "اشتباه كسر" }
+    ],
+    advice: [
+      "الجرح: اضغط عليه بقطعة قماش نظيفة، ثم اغسله بالماء والصابون.",
+      "عضة الحيوان: اغسل مكانها بالماء والصابون مدة 15 دقيقة.",
+      "لدغة الثعبان: أبقِ المصاب ساكنًا، وانزع الخواتم، ولا تجرح المكان ولا تمصّه ولا تربطه بقوة، واذهب للمستشفى فورًا.",
+      "الحرق: ماء جارٍ فاتر 20 دقيقة، ولا تضع عليه معجون أسنان أو زيتًا."
+    ] },
+  { id: "eyeear", icon: "👁️", label: "العين أو الأذن",
+    base: "green",
+    questions: [
+      { id: "e1", text: "ضعف مفاجئ في النظر", level: "red", reason: "ضعف مفاجئ في النظر" },
+      { id: "e2", text: "ورم مؤلم خلف الأذن", level: "red", reason: "ورم مؤلم خلف الأذن" },
+      { id: "e3", text: "احمرار العين مع ألم شديد", level: "yellow", reason: "ألم شديد في العين" },
+      { id: "e4", text: "صديد أو إفرازات من الأذن", level: "yellow", reason: "إفرازات من الأذن" }
+    ],
+    advice: [
+      "لا تضع أي شيء داخل الأذن.",
+      "اغسل اليدين، ولا تشارك المناشف عند احمرار العين."
+    ] },
+  { id: "chest", icon: "❤️", label: "ألم في الصدر",
+    base: "red", childBase: "yellow", baseReason: "ألم الصدر يحتاج تقييمًا عاجلًا",
+    questions: [], advice: ["اجلس وارتح، ولا تبذل مجهودًا."] },
+  { id: "other", icon: "❓", label: "شيء آخر",
+    base: "yellow", baseReason: "سيقيّم الطبيب الحالة",
+    questions: [], advice: [] }
+];
+
+/* ========================================================= */
+const RANK = { green: 0, yellow: 1, red: 2 };
+const LEVEL_TXT = {
+  red:    { tag: "عاجل جدًا", title: "اذهب إلى المستشفى الآن", emoji: "🔴" },
+  yellow: { tag: "يحتاج طبيبًا خلال 24 ساعة", title: "راجع الطبيب أو المركز الصحي خلال 24 ساعة", emoji: "🟡" },
+  green:  { tag: "رعاية منزلية", title: "يمكن الاعتناء بالحالة في البيت", emoji: "🟢" }
+};
+const STEPS = ["welcome", "patient", "complaint", "danger", "followup", "result"];
+
+const S = {
+  step: "welcome", age: null, sex: null, pregnant: null, name: "", area: "",
+  text: "", cats: [], duration: null, danger: [], follow: [], doctor: null
+};
+
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const isChild = () => ["infant", "child", "kid"].includes(S.age);
+const showPreg = () => S.sex === "f" && S.age === "adult";
+const pregSigns = () => showPreg() && (S.pregnant === "yes" || S.pregnant === "unsure");
+const catById = id => CATEGORIES.find(c => c.id === id);
+const phone = p => p.replace(/\D/g, "").replace(/^00/, "");
+
+function dangerList() {
+  let l = GENERAL_DANGER.slice();
+  if (S.age === "infant") l = l.concat(INFANT_DANGER);
+  if (pregSigns()) l = l.concat(PREGNANCY_DANGER);
+  return l;
+}
+function followList() {
+  const out = [];
+  S.cats.forEach(id => {
+    const c = catById(id);
+    c.questions.forEach(q => {
+      if (q.female && S.sex !== "f") return;
+      if (q.female && (S.age === "infant" || S.age === "child")) return;
+      out.push({ cat: c, q });
+    });
+  });
+  return out;
+}
+
+/* ---------- حساب مستوى الخطورة ---------- */
+function assess() {
+  let level = "green";
+  const reasons = [];
+  const add = (lv, r) => { if (RANK[lv] > RANK[level]) level = lv; if (r && !reasons.some(x => x.r === r)) reasons.push({ lv, r }); };
+
+  dangerList().forEach(d => { if (S.danger.includes(d.id)) add("red", "علامة خطر: " + d.text); });
+
+  if (S.age === "infant") {
+    add("yellow", "الرضيع أقل من شهرين يحتاج تقييم الطبيب لأي مرض");
+    if (S.cats.includes("fever")) add("red", "حمى عند رضيع أقل من شهرين");
+  }
+  if (showPreg() && S.pregnant === "yes") add("yellow", "الحامل تحتاج متابعة الطبيب عند أي مرض");
+
+  S.cats.forEach(id => {
+    const c = catById(id);
+    const b = isChild() && c.childBase ? c.childBase : c.base;
+    if (b !== "green") add(b, c.baseReason);
+  });
+  followList().forEach(({ q }) => {
+    if (S.follow.includes(q.id)) add(isChild() && q.childLevel ? q.childLevel : q.level, q.reason);
+  });
+
+  const long = S.duration === "w2" || S.duration === "w2p";
+  if (S.cats.includes("fever") && long) add("yellow", "حمى أكثر من أسبوع (تحتاج فحوصات: التيفويد وغيره)");
+  if (S.cats.includes("cough") && S.duration === "w2p") add("yellow", "كحة أكثر من أسبوعين تحتاج فحص السل");
+  if (S.cats.includes("diarrhea") && S.duration === "w2p") add("yellow", "إسهال أكثر من أسبوعين");
+  if (S.age === "elder" && (S.cats.includes("fever") || S.cats.includes("diarrhea"))) add("yellow", "كبار السن أكثر عرضة لمضاعفات الحمى والإسهال");
+  if (S.cats.length === 0) add("yellow", "سيقيّم الطبيب الحالة من وصفها");
+
+  reasons.sort((a, b) => RANK[b.lv] - RANK[a.lv]);
+  return { level, reasons };
+}
+
+/* ---------- الرسالة للطبيب ---------- */
+function buildMessage(res) {
+  const L = LEVEL_TXT[res.level];
+  const age = AGES.find(a => a.id === S.age);
+  const dur = DURATIONS.find(d => d.id === S.duration);
+  const lines = [];
+  lines.push("*حالة جديدة: دليلك الصحي – أبوعشر*");
+  lines.push(`مستوى الخطورة: ${L.emoji} ${L.tag}`);
+  lines.push("");
+  if (S.name) lines.push(`الاسم: ${S.name}`);
+  lines.push(`العمر: ${age ? age.label : "-"}`);
+  lines.push(`الجنس: ${S.sex === "f" ? "أنثى" : "ذكر"}`);
+  if (showPreg()) lines.push(`حامل: ${{ yes: "نعم", no: "لا", unsure: "غير متأكدة" }[S.pregnant] || "-"}`);
+  if (S.area) lines.push(`المنطقة: ${S.area}`);
+  lines.push("");
+  if (S.text.trim()) lines.push(`الشكوى بكلمات المريض: ${S.text.trim()}`);
+  if (S.cats.length) lines.push(`الأعراض: ${S.cats.map(id => catById(id).label).join("، ")}`);
+  if (dur) lines.push(`المدة: ${dur.label}`);
+  const dl = dangerList().filter(d => S.danger.includes(d.id));
+  lines.push(`علامات الخطر: ${dl.length ? dl.map(d => d.text).join("؛ ") : "لا يوجد"}`);
+  const fl = followList().filter(x => S.follow.includes(x.q.id));
+  if (fl.length) lines.push(`إجابات إضافية: ${fl.map(x => x.q.text).join("؛ ")}`);
+  lines.push("");
+  lines.push("أسباب التصنيف:");
+  res.reasons.forEach(r => lines.push(`- ${r.r}`));
+  lines.push("");
+  lines.push("(ملخص آلي للفرز فقط؛ التشخيص والعلاج يحددهما الطبيب)");
+  return lines.join("\n");
+}
+
+/* ---------- العرض ---------- */
+function progress() {
+  const el = document.getElementById("progress");
+  const i = STEPS.indexOf(S.step);
+  if (i < 1) { el.innerHTML = ""; return; }
+  el.innerHTML = STEPS.slice(1).map((_, k) => `<span class="${k < i ? "on" : ""}"></span>`).join("");
+}
+function go(step) { S.step = step; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+const chk = on => `<span class="box">${on ? "✓" : ""}</span>`;
+
+function render() {
+  stopRec();
+  progress();
+  const v = VIEWS[S.step];
+  $app.innerHTML = v.html();
+  if (v.bind) v.bind();
+}
+
+const VIEWS = {
+  welcome: {
+    html: () => `
+      <div class="card">
+        <h2>مرحبًا بك 👋</h2>
+        <p>أجب عن أسئلة قصيرة عن حالة المريض، وسيقول لك النظام:</p>
+        <ul class="clean">
+          <li>🔴 هل يجب الذهاب إلى المستشفى <b>الآن</b>؟</li>
+          <li>🟡 أم يحتاج طبيبًا <b>خلال يوم</b>؟</li>
+          <li>🟢 أم يمكن الاعتناء به <b>في البيت</b>؟</li>
+        </ul>
+        <p>ثم ترسل الحالة كاملة لطبيب متطوع عبر <b>واتساب</b> بضغطة واحدة، والطبيب هو من يحدد العلاج.</p>
+        <p class="small">يمكنك كتابة الأعراض أو قولها بصوتك 🎤</p>
+        <div class="nav"><button class="btn" data-go="patient">ابدأ</button></div>
+        <p class="disclaimer">هذا النظام لا يغني عن الطبيب، ولا يكتب أدوية. بياناتك لا تُحفظ على الإنترنت، وتُرسل فقط إلى الطبيب الذي تختاره.</p>
+      </div>`,
+    bind: () => bindGo()
+  },
+
+  patient: {
+    html: () => `
+      <div class="card">
+        <h2>من المريض؟</h2>
+        <label class="f">العمر</label>
+        <div class="opts">${AGES.map(a => `<button class="opt" data-age="${a.id}" aria-pressed="${S.age === a.id}">${a.label}</button>`).join("")}</div>
+        <label class="f">الجنس</label>
+        <div class="opts two">
+          <button class="opt" data-sex="m" aria-pressed="${S.sex === "m"}">ذكر</button>
+          <button class="opt" data-sex="f" aria-pressed="${S.sex === "f"}">أنثى</button>
+        </div>
+        <div id="pregBox" ${showPreg() ? "" : "hidden"}>
+          <label class="f">هل هي حامل؟</label>
+          <div class="opts two">
+            <button class="opt" data-preg="yes" aria-pressed="${S.pregnant === "yes"}">نعم</button>
+            <button class="opt" data-preg="no" aria-pressed="${S.pregnant === "no"}">لا</button>
+            <button class="opt" data-preg="unsure" aria-pressed="${S.pregnant === "unsure"}">غير متأكدة</button>
+          </div>
+        </div>
+        <label class="f" for="nm">الاسم <span class="small">(اختياري)</span></label>
+        <input type="text" id="nm" value="${esc(S.name)}" autocomplete="off">
+        <label class="f" for="ar">الحي أو القرية <span class="small">(اختياري)</span></label>
+        <input type="text" id="ar" value="${esc(S.area)}" autocomplete="off">
+        <div class="err" id="err"></div>
+        <div class="nav"><button class="btn sec" data-go="welcome">رجوع</button><button class="btn" id="next">التالي</button></div>
+      </div>`,
+    bind: () => {
+      bindGo();
+      $app.querySelectorAll("[data-age]").forEach(b => b.onclick = () => { S.age = b.dataset.age; if (!showPreg()) S.pregnant = null; keep(); render(); });
+      $app.querySelectorAll("[data-sex]").forEach(b => b.onclick = () => { S.sex = b.dataset.sex; if (!showPreg()) S.pregnant = null; keep(); render(); });
+      $app.querySelectorAll("[data-preg]").forEach(b => b.onclick = () => { S.pregnant = b.dataset.preg; keep(); render(); });
+      function keep() { S.name = document.getElementById("nm").value; S.area = document.getElementById("ar").value; }
+      document.getElementById("next").onclick = () => {
+        keep();
+        const e = document.getElementById("err");
+        if (!S.age) return e.textContent = "اختر عمر المريض.";
+        if (!S.sex) return e.textContent = "اختر الجنس.";
+        if (showPreg() && !S.pregnant) return e.textContent = "أجب: هل هي حامل؟";
+        go("complaint");
+      };
+    }
+  },
+
+  complaint: {
+    html: () => `
+      <div class="card">
+        <h2>ما الذي يشتكي منه؟</h2>
+        <p class="hint">اكتب أو قل بصوتك ما يشعر به المريض، بلغتك العادية.</p>
+        <textarea id="tx" placeholder="مثلًا: عندو سخانة من أمس وراسو بوجعو وما قادر ياكل">${esc(S.text)}</textarea>
+        <button class="mic" id="mic" type="button" hidden><span class="dot" hidden></span><span id="micT">🎤 اضغط وتكلّم</span></button>
+        <p class="small" id="micNote" hidden></p>
+        <label class="f">اختر الأعراض الموجودة <span class="small">(يمكن اختيار أكثر من واحد)</span></label>
+        <div class="opts">${CATEGORIES.map(c => `<button class="opt" data-cat="${c.id}" aria-pressed="${S.cats.includes(c.id)}">${chk(S.cats.includes(c.id))}<span class="ic">${c.icon}</span>${c.label}</button>`).join("")}</div>
+        <label class="f">منذ متى بدأ المرض؟</label>
+        <div class="opts two">${DURATIONS.map(d => `<button class="opt" data-dur="${d.id}" aria-pressed="${S.duration === d.id}">${d.label}</button>`).join("")}</div>
+        <div class="err" id="err"></div>
+        <div class="nav"><button class="btn sec" data-go="patient">رجوع</button><button class="btn" id="next">التالي</button></div>
+      </div>`,
+    bind: () => {
+      bindGo();
+      const tx = document.getElementById("tx");
+      tx.oninput = () => S.text = tx.value;
+      $app.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
+        const id = b.dataset.cat;
+        S.cats = S.cats.includes(id) ? S.cats.filter(x => x !== id) : S.cats.concat(id);
+        const on = S.cats.includes(id);
+        b.setAttribute("aria-pressed", on); b.querySelector(".box").textContent = on ? "✓" : "";
+      });
+      $app.querySelectorAll("[data-dur]").forEach(b => b.onclick = () => {
+        S.duration = b.dataset.dur;
+        $app.querySelectorAll("[data-dur]").forEach(x => x.setAttribute("aria-pressed", x === b));
+      });
+      setupMic(tx);
+      document.getElementById("next").onclick = () => {
+        S.text = tx.value;
+        const e = document.getElementById("err");
+        if (!S.cats.length && !S.text.trim()) return e.textContent = "اكتب الشكوى أو اختر عرضًا واحدًا على الأقل.";
+        if (!S.duration) return e.textContent = "اختر منذ متى بدأ المرض.";
+        go("danger");
+      };
+    }
+  },
+
+  danger: {
+    html: () => {
+      const l = dangerList();
+      const any = S.danger.some(id => l.some(d => d.id === id));
+      return `
+      <div class="card">
+        <h2>علامات الخطر ⚠️</h2>
+        <p class="hint">هل يوجد عند المريض <b>أيٌّ</b> من هذه العلامات الآن؟ اختر كل ما ينطبق.</p>
+        ${S.age === "infant" ? `<h3>عامة</h3>` : ""}
+        <div class="opts">${GENERAL_DANGER.map(dBtn).join("")}</div>
+        ${S.age === "infant" ? `<h3>خاصة بالرضيع</h3><div class="opts">${INFANT_DANGER.map(dBtn).join("")}</div>` : ""}
+        ${pregSigns() ? `<h3>خاصة بالحمل</h3><div class="opts">${PREGNANCY_DANGER.map(dBtn).join("")}</div>` : ""}
+        <div id="redNow" class="alert red" ${any ? "" : "hidden"}>🚨 توجد علامة خطر: خذ المريض إلى ${esc(CONFIG.facility)} <u>الآن</u>. أكمل الخطوات لإرسال الحالة للطبيب وأنتم في الطريق.</div>
+        <div class="nav"><button class="btn sec" data-go="complaint">رجوع</button><button class="btn" id="next">${any ? "التالي" : "لا يوجد أي منها، التالي"}</button></div>
+      </div>`;
+    },
+    bind: () => {
+      bindGo();
+      $app.querySelectorAll("[data-dg]").forEach(b => b.onclick = () => {
+        const id = b.dataset.dg;
+        S.danger = S.danger.includes(id) ? S.danger.filter(x => x !== id) : S.danger.concat(id);
+        render();
+      });
+      document.getElementById("next").onclick = () => go(followList().length ? "followup" : "result");
+    }
+  },
+
+  followup: {
+    html: () => {
+      const groups = {};
+      followList().forEach(x => (groups[x.cat.id] = groups[x.cat.id] || { cat: x.cat, qs: [] }).qs.push(x.q));
+      return `
+      <div class="card">
+        <h2>أسئلة إضافية</h2>
+        <p class="hint">اختر ما ينطبق على المريض. إذا لم ينطبق شيء فاضغط "التالي".</p>
+        ${Object.values(groups).map(g => `<h3>${g.cat.icon} ${g.cat.label}</h3><div class="opts">${g.qs.map(q => `<button class="opt ${q.level === "red" ? "danger" : ""}" data-fq="${q.id}" aria-pressed="${S.follow.includes(q.id)}">${chk(S.follow.includes(q.id))}${q.text}</button>`).join("")}</div>`).join("")}
+        <div class="nav"><button class="btn sec" data-go="danger">رجوع</button><button class="btn" data-go="result">التالي</button></div>
+      </div>`;
+    },
+    bind: () => {
+      bindGo();
+      $app.querySelectorAll("[data-fq]").forEach(b => b.onclick = () => {
+        const id = b.dataset.fq;
+        S.follow = S.follow.includes(id) ? S.follow.filter(x => x !== id) : S.follow.concat(id);
+        const on = S.follow.includes(id);
+        b.setAttribute("aria-pressed", on); b.querySelector(".box").textContent = on ? "✓" : "";
+      });
+    }
+  },
+
+  result: {
+    html: () => {
+      const res = assess();
+      const L = LEVEL_TXT[res.level];
+      if (S.doctor === null) S.doctor = new Date().getDay() % CONFIG.doctors.length;
+      const intro = {
+        red: `خذ المريض إلى ${esc(CONFIG.facility)} <b>الآن</b>. لا تنتظر رد الطبيب. أرسل الحالة للطبيب وأنتم في الطريق.`,
+        yellow: "أرسل الحالة للطبيب المتطوع الآن، وراجع الطبيب أو المركز الصحي خلال 24 ساعة. إذا ظهرت أي علامة خطر فاذهب فورًا.",
+        green: "لا تظهر علامات خطر الآن. اتبع إرشادات الرعاية المنزلية، ويمكنك إرسال الحالة للطبيب للاطمئنان."
+      }[res.level];
+      const advice = [];
+      let recipe = false;
+      S.cats.forEach(id => { const c = catById(id); c.advice.forEach(a => { if (!advice.includes(a)) advice.push(a); }); if (c.recipe) recipe = true; });
+      return `
+      <div class="result-head ${res.level}">
+        <div class="lv">${L.emoji} ${L.tag}</div>
+        <div class="t">${L.title}</div>
+        <p>${intro}</p>
+        ${CONFIG.facilityNote ? `<p class="small" style="color:#fff;opacity:.9">${esc(CONFIG.facilityNote)}</p>` : ""}
+      </div>
+      <div class="card">
+        <h2>📲 أرسل الحالة للطبيب</h2>
+        <label class="f" for="doc">الطبيب المتطوع</label>
+        <select id="doc">${CONFIG.doctors.map((d, i) => `<option value="${i}" ${i === S.doctor ? "selected" : ""}>${esc(d.name)}</option>`).join("")}</select>
+        <div class="nav"><a class="btn wa" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a></div>
+        <p class="small">سيفتح واتساب ومعه ملخص الحالة جاهزًا، فاضغط "إرسال". الطبيب هو من يحدد التشخيص والعلاج.</p>
+      </div>
+      <div class="card">
+        <h2>لماذا هذا التصنيف؟</h2>
+        <ul class="clean">${res.reasons.length ? res.reasons.map(r => `<li>${esc(r.r)} <span class="tag ${r.lv}">${LEVEL_TXT[r.lv].tag}</span></li>`).join("") : "<li>لا توجد علامات خطر أو أعراض تحتاج طبيبًا عاجلًا.</li>"}</ul>
+        <button class="mic" id="speak" type="button" hidden>🔊 استمع للنتيجة</button>
+      </div>
+      ${advice.length || recipe ? `
+      <div class="card">
+        <h2>${res.level === "red" ? "إلى أن تصل للمستشفى" : "ما يمكنك فعله الآن"}</h2>
+        <ul class="clean">${advice.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+        ${recipe ? `<div class="recipe"><b>إذا لم يتوفر محلول الإرواء جاهزًا:</b> لتر ماء نظيف مغلي ومبرّد + 6 ملاعق صغيرة مستوية سكر + نصف ملعقة صغيرة مستوية ملح.</div>` : ""}
+      </div>` : ""}
+      <div class="card">
+        <h2>متى تذهب فورًا للمستشفى؟</h2>
+        <p class="hint" style="margin:0">إذا ظهرت أي علامة من هذه العلامات: تشنجات، أو نعاس شديد أو فقدان وعي، أو صعوبة في التنفس، أو لا يستطيع الشرب، أو يتقيأ كل شيء، أو نزيف.</p>
+        <div class="nav"><button class="btn sec" data-go="followup-or-danger">رجوع</button><button class="btn sec" id="restart" style="flex:1">حالة جديدة</button></div>
+      </div>`;
+    },
+    bind: () => {
+      const res = assess();
+      const msg = buildMessage(res);
+      const wa = document.getElementById("wa");
+      const setWa = () => { wa.href = `https://wa.me/${phone(CONFIG.doctors[S.doctor].phone)}?text=${encodeURIComponent(msg)}`; };
+      setWa();
+      document.getElementById("doc").onchange = e => { S.doctor = +e.target.value; setWa(); };
+      document.getElementById("restart").onclick = () => {
+        Object.assign(S, { age: null, sex: null, pregnant: null, name: "", area: "", text: "", cats: [], duration: null, danger: [], follow: [], doctor: null });
+        go("welcome");
+      };
+      $app.querySelector('[data-go="followup-or-danger"]').onclick = () => go(followList().length ? "followup" : "danger");
+      setupSpeak(res);
+    }
+  },
+
+  rules: {
+    html: () => {
+      const li = (t, lv) => `<li>${esc(t)} <span class="tag ${lv}">${LEVEL_TXT[lv].tag}</span></li>`;
+      return `
+      <div class="card rules">
+        <h2>قواعد الفرز للمراجعة الطبية</h2>
+        <p class="hint">هذه هي القواعد التي يعمل بها النظام بالضبط، وهي مبنية على مبادئ إرشادات منظمة الصحة العالمية لعلامات الخطر (IMCI وصحة الأم). يُرجى من الطبيب المراجع تعديل ما يلزم بحسب واقع المنطقة، ثم يُغيَّر الإعداد <code>medicallyReviewed</code> إلى <code>true</code>.</p>
+        <p>القاعدة العامة: يأخذ النظام <b>أعلى</b> مستوى خطورة ينطبق على المريض.</p>
+        <h3>علامات خطر عامة (أي واحدة منها تعني عاجل جدًا)</h3>
+        <ul class="clean">${GENERAL_DANGER.map(d => li(d.text, "red")).join("")}</ul>
+        <h3>الرضيع أقل من شهرين</h3>
+        <ul class="clean">${li("أي مرض عند رضيع أقل من شهرين", "yellow")}${li("أي حمى عند رضيع أقل من شهرين", "red")}${INFANT_DANGER.map(d => li(d.text, "red")).join("")}</ul>
+        <h3>الحمل (يُسأل للأنثى من 15 إلى 59 سنة)</h3>
+        <ul class="clean">${li("الحامل مع أي شكوى", "yellow")}${PREGNANCY_DANGER.map(d => li(d.text, "red")).join("")}</ul>
+        ${CATEGORIES.map(c => `
+          <h3>${c.icon} ${c.label}</h3>
+          <ul class="clean">
+            ${li("المستوى الأساسي عند اختيار هذا العرض" + (c.baseReason ? ` (${c.baseReason})` : ""), c.base)}
+            ${c.childBase ? li("المستوى الأساسي للأطفال أقل من 15 سنة", c.childBase) : ""}
+            ${c.questions.map(q => li(q.text + (q.female ? " (للإناث فقط)" : ""), q.level) + (q.childLevel ? li("للأطفال: " + q.text, q.childLevel) : "")).join("")}
+          </ul>`).join("")}
+        <h3>قواعد المدة والعمر</h3>
+        <ul class="clean">
+          ${li("حمى أكثر من أسبوع", "yellow")}${li("كحة أكثر من أسبوعين (فحص السل)", "yellow")}${li("إسهال أكثر من أسبوعين", "yellow")}${li("عمر 60 فأكثر مع حمى أو إسهال", "yellow")}${li("لم يُختر أي عرض (وصف نصي فقط)", "yellow")}
+        </ul>
+        <h3>ملاحظات للمراجع</h3>
+        <ul class="clean">
+          <li>النظام لا يذكر أي دواء بجرعة. يذكر الباراسيتامول "حسب العبوة"، ومحلول الإرواء ووصفته المنزلية حسب منظمة الصحة العالمية.</li>
+          <li>اسم المستشفى أو المركز الصحي المحال إليه يُضبط في <code>CONFIG.facility</code>.</li>
+        </ul>
+        <div class="nav"><button class="btn" data-go="welcome">العودة للنظام</button></div>
+      </div>`;
+    },
+    bind: () => bindGo()
+  }
+};
+function dBtn(d) { const on = S.danger.includes(d.id); return `<button class="opt danger" data-dg="${d.id}" aria-pressed="${on}">${chk(on)}${d.text}</button>`; }
+function bindGo() { $app.querySelectorAll("[data-go]").forEach(b => { if (b.dataset.go !== "followup-or-danger") b.onclick = () => go(b.dataset.go); }); }
+
+/* ---------- الإدخال الصوتي ---------- */
+let rec = null, recOn = false;
+function stopRec() { if (rec && recOn) { try { rec.stop(); } catch (e) {} } recOn = false; }
+function setupMic(tx) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById("mic"), note = document.getElementById("micNote");
+  if (!SR) { note.hidden = false; note.textContent = "الإدخال الصوتي غير متاح في هذا المتصفح. استخدم متصفح كروم على أندرويد، أو استخدم زر الميكروفون في لوحة المفاتيح."; return; }
+  btn.hidden = false;
+  let lang = "ar-SD", base = "";
+  const ui = on => { btn.classList.toggle("rec", on); btn.querySelector(".dot").hidden = !on; document.getElementById("micT").textContent = on ? "جارٍ الاستماع… اضغط للإيقاف" : "🎤 اضغط وتكلّم"; };
+  btn.onclick = () => {
+    if (recOn) { stopRec(); ui(false); return; }
+    rec = new SR();
+    rec.lang = lang; rec.interimResults = true; rec.continuous = true;
+    base = tx.value ? tx.value.trim() + " " : "";
+    rec.onresult = e => {
+      let fin = "", tmp = "";
+      for (let i = 0; i < e.results.length; i++) (e.results[i].isFinal ? (fin += e.results[i][0].transcript + " ") : (tmp += e.results[i][0].transcript));
+      tx.value = (base + fin + tmp).trim(); S.text = tx.value;
+    };
+    rec.onerror = e => {
+      if (e.error === "language-not-supported" && lang !== "ar") { lang = "ar"; recOn = false; ui(false); btn.click(); return; }
+      note.hidden = false;
+      note.textContent = e.error === "not-allowed" ? "اسمح للمتصفح باستخدام الميكروفون ثم حاول مرة أخرى." : e.error === "network" ? "الإدخال الصوتي يحتاج اتصالًا بالإنترنت." : "لم يُسمع صوت واضح، حاول مرة أخرى.";
+    };
+    rec.onend = () => { recOn = false; ui(false); };
+    try { rec.start(); recOn = true; ui(true); note.hidden = false; note.textContent = "راجع النص بعد التسجيل وصحّح أي كلمة خطأ."; } catch (e) {}
+  };
+}
+
+/* ---------- قراءة النتيجة بصوت ---------- */
+function setupSpeak(res) {
+  if (!("speechSynthesis" in window)) return;
+  const btn = document.getElementById("speak");
+  const pick = () => speechSynthesis.getVoices().find(v => /^ar/i.test(v.lang));
+  const show = () => { if (pick()) btn.hidden = false; };
+  show(); speechSynthesis.onvoiceschanged = show;
+  btn.onclick = () => {
+    speechSynthesis.cancel();
+    const L = LEVEL_TXT[res.level];
+    const u = new SpeechSynthesisUtterance(L.title + ". " + res.reasons.map(r => r.r).join(". "));
+    u.voice = pick(); u.lang = u.voice ? u.voice.lang : "ar"; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  };
+}
+
+/* ---------- تشغيل ---------- */
+document.getElementById("rulesLink").onclick = e => { e.preventDefault(); go("rules"); };
+if (!CONFIG.medicallyReviewed) {
+  const b = document.getElementById("testBanner");
+  b.hidden = false;
+  b.textContent = "⚠️ نسخة تجريبية: لم يراجع الطبيب قواعد الفرز بعد. لا تُستخدم مع مرضى حقيقيين قبل المراجعة.";
+}
+if (location.hash === "#rules") S.step = "rules";
+render();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
