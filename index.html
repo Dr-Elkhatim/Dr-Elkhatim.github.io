@@ -51,6 +51,14 @@ nav .links a:hover{color:#fff;text-decoration:underline}
 .chips a,.chips button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #5d7396;color:#fff;font-size:15px;font-weight:500}
 .chips a:hover,.chips button:hover{background:#fff;color:var(--co)}
 .chips svg{width:18px;height:18px;flex:none}
+.hcta{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;background:#0f766e;color:#fff;text-decoration:none;border:2px solid #5eead4;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hcta:hover{background:#115e59}
+.hcta .ic{font-size:30px;line-height:1;flex:none}
+.hcta b{display:block;font-size:clamp(17px,2vw,20px);font-weight:600}
+.hcta small{display:block;font-size:14px;color:#ccfbf1;margin-top:2px}
+.hcta .go{margin-inline-start:auto;flex:none;background:#fff;color:#0f766e;font-weight:600;font-size:15px;padding:8px 14px;white-space:nowrap}
+@media(max-width:600px){.hcta{flex-wrap:wrap}.hcta .go{margin-inline-start:0;width:100%;text-align:center}}
+nav .links a.hl{color:#5eead4;font-weight:600}
 .news{margin:clamp(24px,4vw,36px) 0 0;padding:14px 18px;border:1px solid #5d7396;background:#1b2d49;font-size:15px;color:#e3e8f0}
 .news b{display:inline-block;background:var(--acc);color:#fff;font-size:13px;padding:2px 10px;margin-inline-end:10px}
 .news a{color:#fff;white-space:nowrap}
@@ -142,6 +150,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
    <a href="#experience"><span class="en">Experience</span><span class="ar">الخبرات</span></a>
    <a href="#teaching"><span class="en">Teaching</span><span class="ar">التدريس</span></a>
    <a href="#contact"><span class="en">Contact</span><span class="ar">التواصل</span></a>
+   <a class="hl" href="health/"><span class="en">🩺 Health Guide</span><span class="ar">🩺 الدليل الصحي</span></a>
   </div>
   <div class="lang" role="group" aria-label="Language">
    <button type="button" id="b-en" data-l="en" aria-pressed="true">English</button>
@@ -169,7 +178,13 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     </div>
    </div>
   </div>
-  <p class="news"><b><span class="en">Latest</span><span class="ar">جديد</span></b><span class="en">December 2026: “Spoofing Attacks in the Internet of Vehicles: LSTM-Based Detection on Real-Vehicle Controller Area Network (CAN) Data” published in the Al-Baha University Journal of Basic and Applied Sciences, Vol. 9, Issue 2, pp. 65–74 (<a href="https://portal.bu.edu.sa/documents/1685001/0/8-+Ali.pdf/e5a4f791-c66f-76c6-e36e-1004effb5b5f?t=1796190919873" target="_blank" rel="noopener">full text</a>). Also: “Enhancing Population Census Accuracy through ICT Driven Register Based Systems: Evidence from Sudan and Solutions from Saudi Arabia” published in IEEE Xplore (EECSI 2026), DOI <a href="https://doi.org/10.1109/EECSI71504.2026.11799862">10.1109/EECSI71504.2026.11799862</a>.</span><span class="ar">ديسمبر 2026م: نشر بحث «Spoofing Attacks in the Internet of Vehicles: LSTM-Based Detection on Real-Vehicle Controller Area Network (CAN) Data» في مجلة جامعة الباحة للعلوم الأساسية والتطبيقية، المجلد 9، العدد 2، ص 65–74 (<a href="https://portal.bu.edu.sa/documents/1685001/0/8-+Ali.pdf/e5a4f791-c66f-76c6-e36e-1004effb5b5f?t=1796190919873" target="_blank" rel="noopener">النص الكامل</a>). وكذلك نشر بحث «Enhancing Population Census Accuracy through ICT Driven Register Based Systems: Evidence from Sudan and Solutions from Saudi Arabia» في قاعدة IEEE Xplore ضمن أعمال مؤتمر EECSI 2026، ‏DOI <a href="https://doi.org/10.1109/EECSI71504.2026.11799862" dir="ltr">10.1109/EECSI71504.2026.11799862</a>.</span> <a href="#publications"><span class="en">See publications</span><span class="ar">المنشورات</span></a></p>
+  <a class="hcta" href="health/">
+   <span class="ic" aria-hidden="true">🩺</span>
+   <span><b><span class="en">Abu Ushar Health Guide: a free community service</span><span class="ar">دليلك الصحي – أبوعشر: خدمة مجانية لأهلنا</span></b>
+   <small><span class="en">Describe symptoms by text or voice, learn how urgent the case is, and send it to a volunteer doctor on WhatsApp.</span><span class="ar">صف الأعراض كتابةً أو بصوتك، واعرف مدى خطورة الحالة، وأرسلها لطبيب متطوع عبر واتساب.</span></small></span>
+   <span class="go"><span class="en">Open the guide →</span><span class="ar">افتح الدليل ←</span></span>
+  </a>
+  <p class="news"><b><span class="en">Latest</span><span class="ar">جديد</span></b><span class="en">December 2026: launched the <a href="health/">Abu Ushar Health Guide</a>, a free community triage service that connects people in Abu Ushar, Sudan, with volunteer doctors on WhatsApp. Also published: “Spoofing Attacks in the Internet of Vehicles: LSTM-Based Detection on Real-Vehicle Controller Area Network (CAN) Data” published in the Al-Baha University Journal of Basic and Applied Sciences, Vol. 9, Issue 2, pp. 65–74 (<a href="https://portal.bu.edu.sa/documents/1685001/0/8-+Ali.pdf/e5a4f791-c66f-76c6-e36e-1004effb5b5f?t=1796190919873" target="_blank" rel="noopener">full text</a>). Also: “Enhancing Population Census Accuracy through ICT Driven Register Based Systems: Evidence from Sudan and Solutions from Saudi Arabia” published in IEEE Xplore (EECSI 2026), DOI <a href="https://doi.org/10.1109/EECSI71504.2026.11799862">10.1109/EECSI71504.2026.11799862</a>.</span><span class="ar">ديسمبر 2026م: إطلاق <a href="health/">دليلك الصحي – أبوعشر</a>، خدمة فرز صحي مجانية تربط أهلنا في أبوعشر بأطباء متطوعين عبر واتساب. وفي الشهر نفسه نُشر بحث «Spoofing Attacks in the Internet of Vehicles: LSTM-Based Detection on Real-Vehicle Controller Area Network (CAN) Data» في مجلة جامعة الباحة للعلوم الأساسية والتطبيقية، المجلد 9، العدد 2، ص 65–74 (<a href="https://portal.bu.edu.sa/documents/1685001/0/8-+Ali.pdf/e5a4f791-c66f-76c6-e36e-1004effb5b5f?t=1796190919873" target="_blank" rel="noopener">النص الكامل</a>). وكذلك نشر بحث «Enhancing Population Census Accuracy through ICT Driven Register Based Systems: Evidence from Sudan and Solutions from Saudi Arabia» في قاعدة IEEE Xplore ضمن أعمال مؤتمر EECSI 2026، ‏DOI <a href="https://doi.org/10.1109/EECSI71504.2026.11799862" dir="ltr">10.1109/EECSI71504.2026.11799862</a>.</span> <a href="#publications"><span class="en">See publications</span><span class="ar">المنشورات</span></a></p>
   <div class="facts">
    <div><b>20+</b><span class="en">years in university teaching and IT work</span><span class="ar">عاماً في التعليم الجامعي والعمل التقني</span></div>
    <div><b id="f-pub"></b><span class="en">published papers</span><span class="ar">بحثاً منشوراً</span></div>
@@ -245,6 +260,8 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1p
     <li><span class="en">Union of Young African Statisticians, South Africa</span><span class="ar">اتحاد الشباب الإحصائيين الأفارقة، جنوب أفريقيا</span></li>
     <li><span class="en">Union of Young Arab Statisticians, Jordan</span><span class="ar">اتحاد الشباب الإحصائيين العرب، الأردن</span></li>
     <li><span class="en">Postgraduate Studies Society, Al-Neelain University</span><span class="ar">جمعية الدراسات العليا، جامعة النيلين</span></li></ul></div>
+   <div class="card"><h3><span class="en">Community initiatives</span><span class="ar">المبادرات المجتمعية</span></h3><ul>
+    <li><a href="health/"><span class="en">Abu Ushar Health Guide</span><span class="ar">دليلك الصحي – أبوعشر</span></a><span class="en">: a free triage service that helps people in Abu Ushar, Al Jazira State, Sudan, judge how urgent a case is and reach volunteer doctors on WhatsApp.</span><span class="ar">: خدمة فرز صحي مجانية تساعد أهل أبوعشر بولاية الجزيرة في معرفة مدى خطورة الحالة، والوصول إلى أطباء متطوعين عبر واتساب.</span></li></ul></div>
   </div>
  </div>
 </section>
